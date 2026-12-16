@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <title>Ôn thi Pháp luật đại cương | 7 chương</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cauhoichuong1.js"></script>
+  <script defer src="cauhoichuong2.js"></script>
+  <script defer src="cauhoichuong3.js"></script>
+  <script defer src="cauhoichuong4.js"></script>
+  <script defer src="cauhoichuong5.js"></script>
+  <script defer src="cauhoichuong6.js"></script>
+  <script defer src="cauhoichuong7.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" id="brand"><span class="brand-icon" aria-hidden="true">§</span><div><strong>PLĐC</strong><small>Ôn thi học phần</small></div></a>
+      <nav aria-label="Điều hướng"><button id="nav-home" class="nav-button active">Thi thử</button><button id="nav-bank" class="nav-button">Ngân hàng câu hỏi</button></nav>
+    </div>
+  </header>
+  <main id="app" class="container">
+    <section id="home" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">ÔN TẬP TỔNG HỢP</div>
+          <h1>Pháp luật<br>đại cương</h1>
+          <p>Luyện thi toàn diện 7 chương. Mỗi lần làm bài là một đề ngẫu nhiên mới, được phân bổ cân bằng giữa các chương.</p>
+          <button class="button primary hero-button" id="start">Bắt đầu thi thử <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span>Câu hỏi mỗi đề</span><strong>50</strong></div>
+          <div class="hero-stat"><span>Thời gian làm bài</span><strong>60 <small>phút</small></strong></div>
+          <div class="hero-stat"><span>Thang điểm</span><strong>10</strong></div>
+        </div>
+      </div>
+      <div id="resume" class="resume-card" hidden><div><strong id="resume-title">Bạn có bài thi đang làm</strong><p id="resume-text"></p></div><button id="resume-btn" class="button primary">Tiếp tục</button></div>
+      <div class="section-heading"><div><h2>Ngân hàng 7 chương</h2><p id="bank-total"></p></div><button id="browse-bank" class="button outline">Xem tất cả →</button></div>
+      <div id="chapters" class="chapter-list panel"></div>
+      <div class="note"><strong>Cấu trúc đề:</strong> mỗi chương 7 câu, một chương ngẫu nhiên 8 câu (14%–16%). Sau khi nộp, bạn có thể xem đáp án, lời giải và thống kê từng chương.</div>
+    </section>
+    <section id="exam" class="screen" hidden>
+      <div class="exam-top"><div><span class="eyebrow">ĐỀ THI TỔNG HỢP</span><h1>Thi thử PLĐC</h1></div><div class="timer" id="timer-box"><span>THỜI GIAN CÒN LẠI</span><strong id="timer" aria-live="off">60:00</strong></div></div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ trả lời" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" id="progress"><div id="progress-bar"></div></div>
+      <div class="exam-layout">
+        <article class="panel question-card">
+          <div class="question-meta"><span class="pill" id="q-chapter"></span><span class="subtle" id="q-topic"></span></div>
+          <div class="question-heading"><span id="q-num" class="question-no"></span><button id="flag" class="button outline small" aria-pressed="false">⚑ Đánh dấu</button></div>
+          <h2 id="q-text" tabindex="-1"></h2>
+          <div id="options" class="options" role="group" aria-label="Các phương án trả lời"></div>
+          <div class="question-actions"><button class="button outline" id="prev">← Câu trước</button><button class="button quiet" id="clear-answer">Bỏ lựa chọn</button><button class="button primary" id="next">Câu tiếp →</button></div>
+        </article>
+        <aside class="panel navigator"><h2>Danh sách câu hỏi</h2><p id="answered-count" class="subtle"></p><div id="question-grid" class="question-grid"></div><div class="legend"><span><i class="legend-dot done"></i> Đã trả lời</span><span><i class="legend-dot"></i> Chưa trả lời</span><span><i class="legend-dot marked"></i> Đánh dấu</span></div><button class="button primary full" id="submit">Nộp bài</button><p class="autosave">Tiến độ được lưu trên trình duyệt này.</p></aside>
+      </div>
+    </section>
+    <section id="result" class="screen" hidden>
+      <div class="section-heading"><div><div class="eyebrow">KẾT QUẢ THI THỬ</div><h1>Bài thi đã hoàn thành</h1></div><button class="button outline" id="new-paper">Tạo đề mới ↗</button></div>
+      <div class="result-banner panel"><div class="score-wrap"><span>ĐIỂM CỦA BẠN</span><strong id="score"></strong><span>trên 10 điểm</span></div><div id="result-stats" class="result-stats"></div></div>
+      <div class="panel breakdown"><h2>Kết quả theo chương</h2><div id="breakdown-list"></div></div>
+      <div class="section-heading review-heading"><div><h2>Chữa bài</h2><p>Xem đáp án đúng và lời giải gốc của từng câu.</p></div><div class="filters" id="review-filters"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="wrong">Câu sai / bỏ trống</button><button class="filter" data-filter="flagged">Đã đánh dấu</button></div></div>
+      <div id="reviews"></div>
+    </section>
+    <section id="bank" class="screen" hidden>
+      <div class="section-heading"><div><div class="eyebrow">TÀI LIỆU ÔN TẬP</div><h1>Ngân hàng câu hỏi</h1><p>Tìm kiếm và xem toàn bộ câu hỏi, phương án trả lời, đáp án và lời giải theo chương.</p></div></div>
+      <div class="panel bank-controls"><label for="chapter-select">Chương<select id="chapter-select"><option value="0">Tất cả 7 chương</option></select></label><label for="search">Tìm câu hỏi<input id="search" type="search" placeholder="Nhập từ khóa, nội dung hoặc mã câu…"></label><button class="button outline" id="toggle-solutions">Hiện đáp án trang này</button></div>
+      <p id="bank-count" class="subtle" aria-live="polite"></p>
+      <div id="bank-questions"></div>
+      <div class="pagination"><button class="button outline" id="bank-prev">← Trang trước</button><span id="bank-page"></span><button class="button outline" id="bank-next">Trang sau →</button></div>
+    </section>
+  </main>
+  <footer>Phục vụ ôn tập · Nội dung trích từ 7 chương đã cung cấp; cần đối chiếu giáo trình và văn bản pháp luật hiện hành.</footer>
+  <dialog id="confirm"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button outline" value="cancel">Hủy</button><button class="button primary" value="ok" id="confirm-ok">Xác nhận</button></div></form></dialog>
+  <noscript>Cần bật JavaScript để làm bài thi.</noscript>
+</body>
+</html>
